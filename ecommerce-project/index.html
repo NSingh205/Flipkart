@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Goods — Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --accent: #c45c3e;
+      --accent-soft: #f0e4df;
+      --border: #e8e4de;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(26, 26, 26, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wrap {
+      width: min(1120px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-auth a {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .nav-auth .link-login {
+      color: var(--muted);
+    }
+
+    .nav-auth .link-login:hover {
+      color: var(--ink);
+    }
+
+    .nav-auth .link-signup {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .nav-auth .link-signup:hover {
+      background: #333;
+      color: var(--bg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.15rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #333;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+    }
+
+    .cart-badge {
+      position: relative;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .cart-badge span {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 32ch;
+      margin: 0 0 1.75rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--accent-soft) 0%, #e8dfd8 50%, var(--surface) 100%);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero-visual-inner {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Section */
+    section {
+      padding: 2rem 0 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-head a {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(26, 26, 26, 0.1);
+    }
+
+    .card-img {
+      aspect-ratio: 1;
+      background: linear-gradient(160deg, #eee9e4 0%, #f5f2ef 100%);
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.15rem 1.25rem;
+    }
+
+    .card-body h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Trust strip */
+    .trust {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 0;
+    }
+
+    .trust ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem 3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    footer h4 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin: 0 0 1rem;
+    }
+
+    footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    footer li {
+      margin-bottom: 0.5rem;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="logo">Lumen Goods</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#new">New</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-auth" aria-label="Account">
+          <a href="login.html" class="link-login">Log in</a>
+          <a href="signup.html" class="link-signup">Sign up</a>
+        </div>
+        <button type="button" class="btn btn-ghost" aria-label="Search">Search</button>
+        <a href="#cart" class="cart-badge" aria-label="Shopping cart">Cart <span>0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="tag" style="margin-bottom: 0.75rem;">Spring collection</p>
+          <h1>Thoughtful pieces for everyday life</h1>
+          <p>
+            Curated home goods and wardrobe staples—fairly made, built to last, delivered with care.
+          </p>
+          <div class="hero-cta">
+            <a href="#shop" class="btn btn-primary">Shop now</a>
+            <a href="#new" class="btn btn-ghost">View new arrivals</a>
+          </div>
+          <p class="hero-account" style="margin: 1.25rem 0 0; font-size: 0.95rem; color: var(--muted);">
+            Already shopping with us?
+            <a href="login.html" style="font-weight: 600; color: var(--accent);">Log in</a>
+            · New here?
+            <a href="signup.html" style="font-weight: 600; color: var(--accent);">Create an account</a>
+          </p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-inner">Warm light.<br />Lasting design.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="wrap">
+        <ul>
+          <li>Free shipping over $75</li>
+          <li>30-day easy returns</li>
+          <li>Secure checkout</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="shop" class="wrap">
+      <div class="section-head">
+        <h2>Featured products</h2>
+        <a href="#">See all →</a>
+      </div>
+      <div class="products">
+        <article class="card">
+          <div class="card-img" aria-hidden="true">🧶</div>
+          <div class="card-body">
+            <span class="tag">Home</span>
+            <h3>Merino throw blanket</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted);">
+              Soft, breathable wool in natural oat.
+            </p>
+            <div class="card-meta">
+              <span class="price">$128</span>
+              <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img" aria-hidden="true">☕</div>
+          <div class="card-body">
+            <span class="tag">Kitchen</span>
+            <h3>Stoneware mug set</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted);">
+              Set of two, dishwasher safe.
+            </p>
+            <div class="card-meta">
+              <span class="price">$42</span>
+              <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img" aria-hidden="true">🕯️</div>
+          <div class="card-body">
+            <span class="tag">Wellness</span>
+            <h3>Cedar &amp; sage candle</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted);">
+              45-hour burn, soy blend.
+            </p>
+            <div class="card-meta">
+              <span class="price">$36</span>
+              <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img" aria-hidden="true">👜</div>
+          <div class="card-body">
+            <span class="tag">Accessories</span>
+            <h3>Canvas weekender</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted);">
+              Reinforced straps, interior pockets.
+            </p>
+            <div class="card-meta">
+              <span class="price">$189</span>
+              <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#" class="logo" style="display: inline-block; margin-bottom: 0.75rem;">Lumen Goods</a>
+        <p style="margin: 0; max-width: 28ch;">
+          Small-batch makers and independent brands, one calm place to shop.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">All products</a></li>
+          <li><a href="#">Gift cards</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div id="about">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p style="margin: 0;">© <span id="y"></span> Lumen Goods. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
